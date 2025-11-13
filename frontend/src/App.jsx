@@ -3,7 +3,7 @@ import axios from 'axios';
 import './App.css';
 
 // Configuración de la API de Ticketmaster
-const API_KEY = '';
+const API_KEY = import.meta.env.VITE_TICKETMASTER_API_KEY;
 const BASE_URL = 'https://app.ticketmaster.com/discovery/v2';
 
 class App extends Component {
@@ -60,7 +60,6 @@ class App extends Component {
       });
 
       if (response.data._embedded && response.data._embedded.events) {
-        console.log(response)
         this.setState({
           eventos: response.data._embedded.events,
           loading: false,
@@ -211,7 +210,6 @@ class App extends Component {
       });
 
       if (response.data._embedded && response.data._embedded.venues) {
-        console.log(response)
         this.setState({
           venues: response.data._embedded.venues,
           loading: false
@@ -398,7 +396,6 @@ class App extends Component {
         }
       });
 
-      console.log(response)
       const genres = [];
       if (response.data._embedded && response.data._embedded.classifications) {
         response.data._embedded.classifications.forEach(classification => {
